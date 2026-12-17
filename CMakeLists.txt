@@ -167,4 +167,6 @@ if(BUILD_TESTING AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/test_core
             "$<TARGET_FILE:CXMachOViewerGUI>" "${_cxmacho_work}/gui" ${CXMACHOVIEWER_TEST_FILES})
         set_tests_properties(cxmachoviewer.gui PROPERTIES TIMEOUT 1200)
     endif()
+    # Optional per-widget GUI tests (hex, disasm, memory map, entropy).
+    include("${CMAKE_CURRENT_SOURCE_DIR}/private_tests/gui_tests.cmake" OPTIONAL)
 endif()
