@@ -30,7 +30,18 @@ cxmachoviewer --disasm entry hello_universal
 cxmachoviewer --extract "Load commands" -o out.bin hello_universal
 ```
 
-Add `--json` for JSON output. `--help` lists all options.
+Pages print as Markdown tables: a `### PATH (view; offset; size)` heading, a
+header row, a `|---|---:|` row (numbers right-aligned), one row per item
+(`|` in a cell is `\|`) and a `Rows: N` line. Structure pages have the
+DataStructs Comment column (flags, enum names, sizes, timestamps); text pages
+print in a fenced block, hex pages as an Offset/Hex/Text table (first 4 KiB;
+the rest with `--hex`), disassembly as an Address/Offset/Bytes/Instruction
+table. `--all` prints every page in `--list` order. Tables longer than 2000
+rows end with `... N more rows (use --show PATH --all-rows)`; `--all-rows`
+prints them in full. `--plain` gives the older space-aligned columns.
+
+Add `--json` for JSON output (unchanged; `--all --json` prints one `--show`
+JSON object per line). `--help` lists all options.
 
 Exit codes: 0 ok, 1 not a MachO file, 2 wrong options, 3 read or page error.
 
@@ -67,6 +78,7 @@ Or use `build.bat test` (MSVC) or `build_mingw.bat test` (MinGW) in
 
 The tests in `private_tests` use Mach-O files built with zig (`testfiles/build_testfiles.py` in the build folder). They check the pages against an
 independent reader, run every console option, open damaged copies, and walk
-every page in the GUI and TUI.
+every page in the GUI and TUI. `private_tests/tables.py` checks every page of `--all` (table
+shape, `Rows: N`, cells) against `--all --json` and `--list --json`.
 
 License: MIT.
