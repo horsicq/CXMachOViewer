@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CXMachOViewer
+GenericName=Binary Viewer
+Comment=Mach-O (macOS/iOS executable) viewer: console, terminal and native GUI
+Exec=cxmachoviewer-gui %f
+Icon=cxmachoviewer
+Terminal=false
+Categories=Development;Utility;
+StartupWMClass=CXMachOViewer
